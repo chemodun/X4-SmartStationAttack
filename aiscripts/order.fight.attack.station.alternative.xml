@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<aiscript name="order.fight.attack.station.alternative" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="aiscripts.xsd"
+  version="100">
+  <order id="AttackStationAlternative" name="{1972092401, 20001}" description="{1972092401, 20011}" category="combat" allowinloop="false">
+    <params>
+      <param name="primaryTarget" required="true" type="object" text="{1041, 10126}" comment="Target. The object to fight with">
+        <input_param name="class" value="[class.station]" />
+      </param>
+      <param name="debugchance" type="bool" default="0" advanced="true" text="{1041, 10086}" comment="Print debug output">
+        <input_param name="truevalue" value="100" />
+      </param>
+    </params>
+    <requires>
+      <match class="[class.ship_l, class.ship_xl]" />
+    </requires>
+    <location condition="not @$primaryTarget.iswreck" object="$primaryTarget" />
+  </order>
+  <interrupts>
+    <library>
+      <actions name="ASASetVersion">
+        <set_value name="$scriptVersion" exact="100" />
+      </actions>
+    </library>
+  </interrupts>
+  <init>
+    <include_interrupt_actions ref="ASASetVersion" />
+    <!-- <do_if value="this.assignedcontrolled.aipilot.$targetInfo?">
+      <set_value name="$targetInfo" exact="this.assignedcontrolled.aipilot.$targetInfo" />
+      <set_value name="$target" exact="@$targetInfo.$target" />
+      <set_value name="$isStartedByPlayer" exact="false" />
+      <debug_text
+        text="'AttackStationAlternative [%s at %s, %s]: Station after attack : %s {%s}, iswreck: %s, targetInfo: %s'
+              .[
+                this.assignedcontrolled.debugname,
+                this.assignedcontrolled.sector.knownname,
+                this.assignedcontrolled.fleet.name,
+                $target.debugname,
+                $target.class,
+                $target.iswreck,
+                $targetInfo
+              ]" />
+
+
+      <do_if value="$target.iswreck">
+        <include_interrupt_actions ref="ApplyExperience" />
+      </do_if>
+      <remove_value name="this.assignedcontrolled.aipilot.$targetInfo" />
+    </do_if> -->
+  </init>
+  <attention min="unknown">
+    <actions>
+      <do_if value="not $primaryTarget.iswreck and $primaryTarget.isoperational">
+        <create_order id="'AttackStationInSector'" object="this.assignedcontrolled" immediate="true">
+          <param name="primaryTarget" value="$primaryTarget" />
+          <param name="debugchance" value="$debugchance" />
+        </create_order>
+      </do_if>
+    </actions>
+  </attention>
+  <on_abort>
+  </on_abort>
+</aiscript>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Attack_StationsAlternative" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+    <cue name="ASA_AddMenuItem" instantiate="true">
+      <conditions>
+        <event_cue_signalled cue="@md.Interact_Menu_API.Get_Actions" />
+        <check_value value="@event.param.$object != null" />
+        <debug_text text="'ASA: Interact: Object: %s, Param: %s'.[@event.object.debugname, @event.param]" />
+        <check_value value="@event.param.$object.trueowner != faction.player" />
+        <check_value value="@event.param.$object.isclass.station" />
+        <debug_text text="'ASA: Interact: Is Station: %s, Owner is not player: %s'.[@event.param.$object.isclass.station, @event.param.$object.trueowner.name]" />
+        <check_value value="@event.param.$selectedotherobjects.keys.count == 0" />
+        <debug_text text="'ASA: Interact: 1'" />
+        <check_value value="@event.param.$selectedplayerdeployables.keys.count == 0" />
+        <debug_text text="'ASA: Interact: 2'" />
+        <check_value value="@event.param.$selectedplayerships.count gt 0" />
+        <debug_text text="'ASA: Interact: 3'" />
+      </conditions>
+      <actions>
+        <debug_text text="'ASA: Interact: Target: %s, Ships: %s'.[@event.param.$object.debugname, @event.param.$selectedplayerships]" />
+        <set_value name="$smallShipsSelected" exact="false" />
+        <do_for_each name="$ship" in="@event.param.$selectedplayerships">
+          <debug_text text="'ASA: Interact: Ship: %s, is big: %s'.[$ship.debugname, $ship.isclass.[class.ship_l, class.ship_xl]]" />
+          <do_if value="$ship.isclass.[class.ship_l, class.ship_xl]" negate="true">
+            <set_value name="$smallShipsSelected" exact="true" />
+          </do_if>
+        </do_for_each>
+        <do_if value="$smallShipsSelected" negate="true">
+          <debug_text text="'ASA: Interact: Adding menu item for %s'.[@event.param.$object.debugname]" />
+          <signal_cue_instantly
+            cue="md.Interact_Menu_API.Add_Action"
+            param="table[
+            $id         = 'attack_station_alternative',
+            $section    = 'selected_orders',
+            $text       = {1972092411,1},
+            $mouseover  = {1972092411,2},
+            $icon       = 'order_attackstationinsector',
+            $callback   = ASA_Order,
+            $active     = true,
+            ]" />
+        </do_if>
+      </actions>
+    </cue>
+    <cue name="ASA_Order" instantiate="true">
+      <conditions>
+        <event_cue_signalled />
+      </conditions>
+      <actions>
+        <debug_text text="'ASA: Order: Object: %s, Param: %s'.[@event.object.debugname, @event.param]" />
+        <do_for_each name="$ship" in="@event.param.$selectedplayerships">
+          <do_if value="$ship.isclass.[class.ship_l, class.ship_xl]">
+            <debug_text text="'ASA: Order: Ship: %s'.[$ship.debugname]" />
+            <create_order object="$ship" id="'AttackStationAlternative'" immediate="true">
+              <param name="primaryTarget" value="@event.param.$object" />
+              <param name="debugchance" value="0" />
+            </create_order>
+          </do_if>
+        </do_for_each>
+      </actions>
+    </cue>
+  </cues>
+  <!-- 2025-08-13 02:35:39 | [Scripts] 1768047.54 *** Context:md.LSRF_ShipyardsConfigs.AddCommWithShipDealer: LSRF: Interact: Object: null, Param:
+  table[$componentMissions=table[],$hasPlayerShipPilot=1,$isdockedship=0,$isshipconsole=0,$object=component.{0x443b8L},$offset=position.[-38186.996094m,
+  0.000000m,
+  -134278.140625m],$offsetcomponent=component.{0x41b97L},$selectedotherobjects=table[],$selectedplayerdeployables=table[],$selectedplayerships=[component.{0x380bcL}],$showPlayerInteractions=0,$texts=table[$buildstorageFullName='#ffffffff#Build
+  Storage (IVH-031)',$buildstorageName='Build Storage',$selectedFullNames='#ff4dff4d#FM - Katana FF (GLJ-267)',$selectedName='FM - Katana
+  FF',$targetBaseOrShortName='ZYA Silicon Refinery I',$targetName='#ffffffff#ZYA Silicon Refinery I (PEJ-032)',$targetShortName='ZYA Silicon Refinery
+  I',$ventureName='']]
+2025-08-13 02:35:39 | [Scripts] 1768047.54 *** Context:md.RemoteSafeDeposit.AddRemoteAccessActions: RemoteSafeDeposit: Interact: Object: null, Param:
+  table[$componentMissions=table[],$hasPlayerShipPilot=1,$isdockedship=0,$isshipconsole=0,$object=component.{0x443b8L},$offset=position.[-38186.996094m,
+  0.000000m,
+  -134278.140625m],$offsetcomponent=component.{0x41b97L},$selectedotherobjects=table[],$selectedplayerdeployables=table[],$selectedplayerships=[component.{0x380bcL}],$showPlayerInteractions=0,$texts=table[$buildstorageFullName='#ffffffff#Build
+  Storage (IVH-031)',$buildstorageName='Build Storage',$selectedFullNames='#ff4dff4d#FM - Katana FF (GLJ-267)',$selectedName='FM - Katana
+  FF',$targetBaseOrShortName='ZYA Silicon Refinery I',$targetName='#ffffffff#ZYA Silicon Refinery I (PEJ-032)',$targetShortName='ZYA Silicon Refinery
+  I',$ventureName='']] -->
+
+</mdscript>

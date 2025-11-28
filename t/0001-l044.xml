@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English -->
+<diff>
+  <add sel="/language">
+    <page id="1972092411" voice="no" title="Smart Station Attack" descr="Text for Smart Station Attack">
+      <t id="1">Smart Station Attack</t>
+      <t id="2">An order to attack only stations using smart maneuvers. Available only for L and XL ships</t>
+    </page>
+  </add>
+</diff>

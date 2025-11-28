@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content
+  id=""
+  name="Smart Station Attack"
+  author="Chem O`Dun"
+  version="100"
+  date="2025-10-30"
+  lastupdate="1754514976"
+  save="false"
+  description="An order to attack only stations using smart maneuvers. Available only for L and XL ships. Requires Protect Sector mod.">
+  <text language="7" name="Protect Sector" description="Protect Sector against hostile ships"></text>
+  <text language="33" name="Protéger le Secteur" description="Protéger le Secteur contre les vaisseaux hostiles"></text>
+  <text language="34" name="Proteger el Sector" description="Proteger el Sector contra naves hostiles"></text>
+  <text language="39" name="Proteggi Settore" description="Proteggi Settore contro navi ostili"></text>
+  <text language="44" name="Protect Sector" description="Protect Sector against hostile ships"></text>
+  <text language="49" name="Sektor schützen" description="Sektor gegen feindliche Schiffe schützen"></text>
+  <text language="86" name="保护区域" description="保护区域免受敌对舰船的攻击"></text>
+  <text language="88" name="সেক্টর রক্ষা করুন" description="শত্রু জাহাজের বিরুদ্ধে সেক্টর রক্ষা করুন"></text>
+  <text language="380" name="Захист сектора" description="Захистити сектор від ворожих кораблів"></text>
+  <dependency version="760"></dependency>
+  <dependency id="ws_2042901274" optional="false" name="SirNukes Mod Support APIs" version="193"></dependency>
+  <dependency id="ws_3379427822" optional="false" name="Protect Sector" version="108"></dependency>
+</content>
